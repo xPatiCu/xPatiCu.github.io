@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+    <title>Патя 🦊</title>
+    <link rel="icon" type="image/png" href="avatar.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none
+        }
+
+        html,
+        body {
+            min-height: 100%;
+            color: #fff
+        }
+
+        body {
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, .65), rgba(50, 20, 80, .45)),
+                url("background.webp") center/cover no-repeat
+        }
+
+        body:before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, .25)1px, transparent 1px);
+            background-size: 45px 45px;
+            opacity: .15;
+            pointer-events: none
+        }
+
+        .card {
+            width: min(400px, 100%);
+            padding: clamp(25px, 6vw, 35px) clamp(20px, 7vw, 30px);
+            text-align: center;
+            background: #ffffff1f;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid #ffffff40;
+            border-radius: 25px;
+            box-shadow: 0 0 40px #ffffff26, 0 25px 70px #0008;
+            animation: show .8s;
+            transition: .3s
+        }
+
+        .card:hover {
+            transform: translateY(-6px)
+        }
+
+        @keyframes show {
+            from {
+                opacity: 0;
+                transform: translateY(40px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .avatar {
+            width: clamp(90px, 30vw, 120px);
+            height: clamp(90px, 30vw, 120px);
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffffff59;
+            margin-bottom: 15px;
+            box-shadow: 0 0 30px #ffffff59;
+            transition: .3s
+        }
+
+        .avatar:hover {
+            transform: scale(1.08) rotate(3deg)
+        }
+
+        h1 {
+            font-size: clamp(22px, 6vw, 25px);
+            margin: 5px 0 8px
+        }
+
+        .status {
+            font-size: 14px;
+            color: #ffffffbf;
+            line-height: 1.5
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+            animation: fade .8s .3s both
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .btn {
+            position: relative;
+            overflow: hidden;
+            padding: 13px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            background: #ffffff24;
+            border: 1px solid #ffffff40;
+            transition: .25s;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        .btn:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, #ffffff59, transparent);
+            transform: translateX(-120%);
+            transition: .5s
+        }
+
+        .btn:hover:before {
+            transform: translateX(120%)
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: #ffffff40
+        }
+
+        .copyright {
+            position: fixed;
+            bottom: max(10px, env(safe-area-inset-bottom));
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: #ffffff73
+        }
+
+        @media(max-width:480px) {
+            body {
+                padding: 15px
+            }
+
+            .card {
+                border-radius: 20px
+            }
+
+            .status {
+                font-size: 13px
+            }
+
+            .buttons {
+                gap: 10px;
+                margin-top: 20px
+            }
+
+            .btn {
+                padding: 12px;
+                font-size: 14px
+            }
+        }
+
+        @media(max-height:650px) {
+            body {
+                align-items: flex-start;
+                padding-top: 20px;
+                padding-bottom: 60px
+            }
+
+            .card {
+                margin-top: 20px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card"><img class="avatar" src="avatar.png" alt="Avatar">
+        <h1>xPatiCu</h1>
+        <div class="status">Хайоу! Я начинающий стример и любитель <span id="copper">МЕДИ</span>!<br><br>А вот мои
+            соцсети:</div>
+        <div class="buttons">
+            <a class="btn" href="https://twitch.tv/xPatiCu" target="_blank">Twitch</a>
+            <a class="btn" href="https://youtube.com/@xPatiCu" target="_blank">YouTube</a>
+            <a class="btn" href="https://t.me/xPatiCu" target="_blank">Telegram</a>
+            <a class="btn" href="https://github.com/xPatiCu" target="_blank">GitHub</a>
+        </div>
+    </div>
+    <div class="copyright">© 2026 xPatiCu. Все права защищены.</div>
+    <script>
+        const copper = document.getElementById("copper");
+
+        let clicks = [];
+
+        const Link = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+
+        copper.addEventListener("click", () => {
+            const now = Date.now();
+
+            clicks = clicks.filter(time => now - time < 1000);
+
+            clicks.push(now);
+
+            if (clicks.length >= 5) {
+                window.open(Link, "_blank");
+                clicks = [];
+            }
+        });
+    </script>
+</body>
+
+</html>
